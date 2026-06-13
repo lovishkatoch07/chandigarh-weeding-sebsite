@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply bg-background text-on-background antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .ambient-shadow {
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.06);
+  }
+  .glass-nav {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .nav-link {
+    position: relative;
+    text-decoration: none;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 1px;
+    bottom: -4px;
+    left: 0;
+    background-color: currentColor;
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+  }
+  .nav-link:hover::after, .nav-link.active::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+
+  .btn-glow {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+  }
+  .btn-glow:hover::before {
+    left: 150%;
+  }
+
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .group:hover .portfolio-overlay {
+    opacity: 1;
+  }
+
+  .input-field {
+    font-family: 'Hanken Grotesk', sans-serif;
+    @apply w-full bg-transparent border-b border-outline-variant/30 text-on-surface dark:text-primary-fixed py-3 px-0 focus:ring-0 focus:border-primary transition-colors placeholder:text-transparent;
+  }
+  .input-label {
+    position: absolute;
+    left: 0;
+    top: 0.75rem;
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 12px;
+    line-height: 1.0;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    @apply text-on-surface-variant dark:text-primary-fixed-dim transition-all peer-focus:-top-3 peer-focus:text-primary dark:peer-focus:text-secondary-fixed peer-focus:text-[10px] peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:[font-size:10px];
+  }
+
+  .filter-chip {
+    @apply transition-all duration-300;
+  }
+  .filter-chip.active {
+    @apply bg-primary text-surface border-primary dark:bg-secondary-fixed dark:text-on-secondary-fixed dark:border-secondary-fixed;
+  }
+
+  /* Scroll Fade-in and transitions */
+  .fade-up-element {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fade-up-element.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .text-reveal {
+    opacity: 0;
+    letter-spacing: 0.1em;
+    transform: translateY(10px);
+    transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1), letter-spacing 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .text-reveal.is-visible {
+    opacity: 1;
+    letter-spacing: normal;
+    transform: translateY(0);
+  }
+}
+
+/* Custom transitions and scroll behavior */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Ambient Float */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+.ambient-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Scrollbar styling using theme config or direct styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #fcf9f2;
+}
+::-webkit-scrollbar-thumb {
+  background: #c4c7c7;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #747878;
+}
